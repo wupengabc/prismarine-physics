@@ -554,15 +554,17 @@ function Physics (mcData, world) {
         }
         // Client-side sprinting (don't rely on server-side sprinting)
         // setSprinting in LivingEntity.java
-        playerSpeedAttribute = attribute.deleteAttributeModifier(playerSpeedAttribute, physics.sprintingUUID) // always delete sprinting (if it exists)
+        // Filter both sprint identifiers into a local copy, preserving server attributes.
+        playerSpeedAttribute = {
+          ...playerSpeedAttribute,
+          modifiers: playerSpeedAttribute.modifiers.filter(modifier => modifier.uuid !== physics.sprintingUUID && modifier.uuid !== 'minecraft:sprinting')
+        }
         if (entity.control.sprint) {
-          if (!attribute.checkAttributeModifier(playerSpeedAttribute, physics.sprintingUUID)) {
-            playerSpeedAttribute = attribute.addAttributeModifier(playerSpeedAttribute, {
-              uuid: physics.sprintingUUID,
-              amount: physics.sprintSpeed,
-              operation: 2
-            })
-          }
+          playerSpeedAttribute = attribute.addAttributeModifier(playerSpeedAttribute, {
+            uuid: physics.sprintingUUID,
+            amount: physics.sprintSpeed,
+            operation: 2
+          })
         }
         // Calculate what the speed is (0.1 if no modification)
         const attributeSpeed = attribute.getAttributeValue(playerSpeedAttribute)
