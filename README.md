@@ -1,6 +1,6 @@
 # prismarine-physics
 
-> **Fork (wupengabc):** adds **Minecraft 26.3 (protocol 777)** support. Published to npm as [`@wp2508/prismarine-physics`](https://www.npmjs.com/package/@wp2508/prismarine-physics) — install with `npm install @wp2508/prismarine-physics` and `require('@wp2508/prismarine-physics')`. Upstream: [PrismarineJS/prismarine-physics](https://github.com/PrismarineJS/prismarine-physics).
+> **Fork (wupengabc):** supports **Minecraft Java 26.3, 26.4 and 26.4.1**. The scoped npm package is [`@wp2508/prismarine-physics`](https://www.npmjs.com/package/@wp2508/prismarine-physics); install with `npm install @wp2508/prismarine-physics` and load with `require('@wp2508/prismarine-physics')`. Upstream: [PrismarineJS/prismarine-physics](https://github.com/PrismarineJS/prismarine-physics).
 
 [![NPM version](https://img.shields.io/npm/v/@wp2508/prismarine-physics.svg?color=success&label=npm%20package&logo=npm)](https://www.npmjs.com/package/@wp2508/prismarine-physics)
 [![Build Status](https://github.com/PrismarineJS/prismarine-physics/workflows/CI/badge.svg)](https://github.com/PrismarineJS/prismarine-physics/actions?query=workflow%3A%22CI%22)

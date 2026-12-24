@@ -25,6 +25,9 @@ function Physics (mcData, world) {
   if (blocksByName.blue_ice) { // 1.13+
     blockSlipperiness[blocksByName.blue_ice.id] = 0.989
   }
+  if (blocksByName.brittle_ice) { // 26.4+
+    blockSlipperiness[blocksByName.brittle_ice.id] = 0.98
+  }
 
   // Block ids
   const soulsandId = blocksByName.soul_sand.id

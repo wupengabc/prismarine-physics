@@ -23,7 +23,7 @@ describe('Scaffolding climbable and climbUsingJump feature', () => {
   })
 
   describe('Scaffolding is climbable for versions >= 1.14', () => {
-    for (const version of ['1.14.4', '1.16.5', '1.21']) {
+    for (const version of ['1.14.4', '1.16.5', '1.21', '26.4', '26.4.1']) {
       it(`should treat scaffolding as climbable in ${version}`, () => {
         const mcData = require('minecraft-data')(version)
         const Block = require('prismarine-block')(version)

@@ -5,7 +5,7 @@ const { Physics, PlayerState } = require('..')
 const { Vec3 } = require('vec3')
 
 describe('Client-side sprint modifiers', () => {
-  for (const version of ['1.13.2', '1.21']) {
+  for (const version of ['1.13.2', '1.21', '26.4', '26.4.1']) {
     const mcData = require('minecraft-data')(version)
     const Block = require('prismarine-block')(version)
     const world = {
@@ -81,6 +81,28 @@ describe('Client-side sprint modifiers', () => {
           }
         })
       }
+    }
+
+    if (version === '26.4' || version === '26.4.1') {
+      it(`${version}: brittle ice is as slippery as ice, unlike packed ice bricks`, () => {
+        function coast (floor) {
+          const ground = Block.fromStateId(mcData.blocksByName[floor].defaultState)
+          const iceWorld = {
+            getBlock (pos) {
+              const block = pos.y < 60 ? Block.fromStateId(ground.stateId) : world.getBlock(pos)
+              block.position = pos
+              return block
+            }
+          }
+          const bot = player([])
+          bot.entity.velocity.x = 0.2
+          const state = new PlayerState(bot, { forward: false, back: false, left: false, right: false })
+          return physics.simulatePlayer(state, iceWorld).vel.x
+        }
+        assert.strictEqual(coast('brittle_ice'), coast('ice'))
+        assert.strictEqual(coast('packed_ice_bricks'), coast('stone'))
+        assert.ok(coast('brittle_ice') > coast('packed_ice_bricks'))
+      })
     }
   }
 })
